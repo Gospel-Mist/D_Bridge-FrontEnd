@@ -3,7 +3,12 @@
 import { useState } from "react";
 import { isConnected, requestAccess } from "@stellar/freighter-api";
 
-export function FreighterButton() {
+export function FreighterButton({
+  onAddressChange,
+}: {
+  /** Called with the connected address once Freighter grants access. */
+  onAddressChange?: (address: string) => void;
+}) {
   const [stellarAddress, setStellarAddress] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -21,6 +26,7 @@ export function FreighterButton() {
         return;
       }
       setStellarAddress(access.address);
+      onAddressChange?.(access.address);
     } catch {
       setError("Could not reach Freighter. Is the extension enabled?");
     }
