@@ -9,7 +9,15 @@ export default function Home() {
         <h1 className="text-4xl font-bold mb-4">Stellar Bridge</h1>
         <p className="text-gray-500 mb-10">
           Move ERC-20 tokens onto Stellar as SEP-41 tokens, and back.
-          Trust-minimized. Open source.
+          Open source, in early development.
+        </p>
+        <p
+          role="note"
+          className="mx-auto mb-10 max-w-md rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-left text-sm text-amber-900"
+        >
+          <strong>Testnet only — do not use real funds.</strong> Transfers are
+          lock-and-release on both chains and are completed by a single relayer
+          key, so you are trusting that operator. A multisig upgrade is planned.
         </p>
         <div className="flex justify-center gap-4">
           <Link
