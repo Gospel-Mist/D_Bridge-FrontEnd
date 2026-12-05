@@ -6,8 +6,15 @@ import { Providers } from "./providers";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Stellar Bridge",
+  title: {
+    default: "Stellar Bridge",
+    template: "%s | Stellar Bridge",
+  },
   description: "Trust-minimized bridge between Ethereum and Stellar",
+  openGraph: {
+    siteName: "Stellar Bridge",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
