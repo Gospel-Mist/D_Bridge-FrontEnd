@@ -1,4 +1,4 @@
-import { type Address, type Hex, isAddress, stringToHex } from "viem";
+import { type Address, type Hex, isAddress, parseUnits, stringToHex } from "viem";
 
 /**
  * Address of the deployed StellarBridge contract (Sepolia), from
@@ -43,4 +43,19 @@ export function newDepositNonce(now: number = Date.now(), random: () => number =
   const nonce = BigInt(now) * BigInt(10000) + BigInt(Math.floor(random() * 10000));
   if (nonce > UINT64_MAX) throw new Error("nonce overflow");
   return nonce;
+}
+
+/**
+ * Parse a user-entered decimal amount into base units for a token with
+ * `decimals`. Returns undefined for anything that is not a plain positive
+ * decimal, or that has more fractional digits than the token supports (viem's
+ * parseUnits would silently round those). No exponent notation, no sign.
+ */
+export function parseTokenAmount(value: string, decimals: number): bigint | undefined {
+  const trimmed = value.trim();
+  if (!/^(\d+\.?\d*|\.\d+)$/.test(trimmed)) return undefined;
+  const fraction = trimmed.split(".")[1] ?? "";
+  if (fraction.length > decimals) return undefined;
+  const parsed = parseUnits(trimmed, decimals);
+  return parsed > BigInt(0) ? parsed : undefined;
 }
