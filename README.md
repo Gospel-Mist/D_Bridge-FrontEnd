@@ -1,6 +1,6 @@
 # Stellar Bridge — Frontend
 
-Next.js frontend for the [Stellar Bridge](https://github.com/Stellar-Gospel-Tech/Stellar-Bidge) — a trust-minimized bridge between Ethereum and Stellar.
+Next.js frontend for the [Stellar Bridge](https://github.com/Gospel-Mist/D_Bridge) — a trust-minimized bridge between Ethereum and Stellar.
 
 > **Status:** Early development — scaffold only. Contract wiring comes after the bridge contracts are complete.
 
@@ -37,7 +37,7 @@ npm run dev
 
 ## Relationship to the Bridge Contracts
 
-This repo is a companion to [Stellar-Gospel-Tech/Stellar-Bidge](https://github.com/Stellar-Gospel-Tech/Stellar-Bidge).  
+This repo is a companion to [Gospel-Mist/D_Bridge](https://github.com/Gospel-Mist/D_Bridge).  
 The frontend is developed independently and wired to the contracts once they are deployed on testnet (Layer 4 of the build plan).
 
 ## License
