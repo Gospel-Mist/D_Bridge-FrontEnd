@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { useAccount } from "wagmi";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
-import { FreighterButton } from "@/components/FreighterButton";
 import { Navbar } from "@/components/Navbar";
 
 export default function EthToStellarPage() {
